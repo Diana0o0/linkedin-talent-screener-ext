@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Jev Talent Screener</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #334155;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      margin-bottom: 12px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 12px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #6366f1;
+    }
+    .btn {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      background: #4f46e5;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #4338ca;
+    }
+    .footer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🎯 Jev 人才极速初筛</h2>
+  </div>
+  
+  <div class="status-badge">
+    <div class="status-dot"></div>
+    <span>TypeSafe Jev (System One) 已就绪</span>
+  </div>
+
+  <div class="form-group">
+    <label>当前生效规则</label>
+    <div style="font-size: 11.5px; color: #cbd5e1; line-height: 1.4;">
+      • 严格限定领英个人主页 (https://www.linkedin.com/in/*)<br>
+      • 拉美 4 大序列秒级意图分类<br>
+      • 严格贯彻 Eason CDMX 常驻与年龄红线<br>
+      • 近 1 年职业 Gap 深度穿透核验
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>TypeSafe API Key</label>
+    <input type="password" id="api-key-input" placeholder="已内置预设 Key" />
+  </div>
+
+  <button class="btn" id="save-key-btn">更新配置</button>
+
+  <div class="footer">
+    提示：在浏览器中打开任何领英候选人主页（含 <code>/in/</code>），右上方将自动弹出 Apple-style 极速初筛卡。
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
