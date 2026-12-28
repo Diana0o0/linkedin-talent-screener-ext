@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>领英 Jev 初筛配置与规则生成中心</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-jev {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(79, 70, 229, 0.2);
+      color: #818cf8;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover {
+      color: #fff;
+      border-color: #64748b;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      background: #090d16;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-secondary:hover {
+      background: #475569;
+    }
+    .btn-success {
+      background: #059669;
+      color: #fff;
+    }
+    .btn-success:hover {
+      background: #047857;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    /* Previews */
+    .preview-box {
+      background: #090d16;
+      border: 1px dashed var(--card-border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+      color: #38bdf8;
+    }
+    .hud-preview-wrapper {
+      max-width: 400px;
+      margin-top: 14px;
+    }
+    /* Test runner table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .status-pass { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .status-fail { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .status-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🎯 领英极速初筛 · 规则与测试中心</h1>
+        <p style="margin:4px 0 0 0; color:var(--text-muted);">仅此窗口使用自定义 LLM 生成规则；候选人实时匹配严格纯调用 TypeSafe Jev (~350ms)</p>
+      </div>
+      <span class="badge-jev">TypeSafe Jev System One</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-generator">✨ 岗位规则与偏好生成器 (LLM)</button>
+      <button class="tab-btn" data-tab="tab-manual">⚡️ 手动极速测试 (Jev)</button>
+      <button class="tab-btn" data-tab="tab-auto">🧪 自动化测试套件</button>
+      <button class="tab-btn" data-tab="tab-settings">⚙️ 接口与密钥管理</button>
+    </div>
+
+    <!-- TAB 1: 规则生成器 (LLM) -->
+    <div id="tab-generator" class="tab-pane active">
+      <div class="card">
+        <div class="card-title">🤖 粘贴 JD 或偏好描述 ➔ LLM 自动提取 Jev 规则选项</div>
+        <div class="form-group">
+          <label>输入非结构化文本 (例如：墨西哥销售JD、Eason偏好、巴西UX文案要求等)</label>
+          <textarea id="raw-jd-input" rows="7" placeholder="例如：
+新增哥伦比亚销售岗位：
+1. 必须常驻波哥大办公室，不接受远程；
+2. 5年以上金融、银行或消费信贷大客户打单经验，有现成资源；
+3. 严控年龄在30-45岁；
+4. 必须哥伦比亚本地西语母语..."></textarea>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-generate-rule">🚀 使用 LLM 自动提取 Jev 规则</button>
+          <button class="btn btn-secondary" id="btn-load-preset-jd">加载示例 JD</button>
+        </div>
+      </div>
+
+      <div class="card" id="extracted-rule-card" style="display:none;">
+        <div class="card-title">📋 LLM 生成的结构化 Jev 规则</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>岗位唯一标识 (Track ID)</label>
+            <input type="text" id="rule-track-id" />
+          </div>
+          <div class="form-group">
+            <label>岗位中文显示名称</label>
+            <input type="text" id="rule-track-name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>🏢 公司背景匹配标准 (Company Match Criteria)</label>
+          <textarea id="rule-company" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>💼 岗位职能匹配标准 (Role Match Criteria - 排除客服坐席)</label>
+          <textarea id="rule-role" rows="2"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>📍 地点与模式要求 (Location & Remote Policy)</label>
+            <input type="text" id="rule-location" />
+          </div>
+          <div class="form-group">
+            <label>🗣️ 语言能力标准 (Language)</label>
+            <input type="text" id="rule-language" />
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-success" id="btn-save-rule">💾 保存并应用到实时初筛插件</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: 手动测试 (Jev) -->
+    <div id="tab-manual" class="tab-pane">
+      <div class="card">
+        <div class="card-title">⚡️ 粘贴领英个人资料 ➔ Jev 极速初筛判定</div>
+        <div class="form-group">
+          <label>候选人资料文本 (姓名 / 头衔 / 地点 / 经历片段)</label>
+          <textarea id="manual-candidate-input" rows="6" placeholder="例如：
+Maria Estela Cornejo
+Finance Development Manager at Mastercard | Payments & Fintech
+Mexico City, Mexico
+Experience:
+- Mastercard (3 yrs, Mexico City) - Strategic agreements with banking partners
+- Visa (3 yrs 10 mos, Mexico City) - Business Development Manager
+Education: ITAM (2007-2012)"></textarea>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-run-manual-jev">⚡️ 运行 Jev 极速推断 (~350ms)</button>
+          <button class="btn btn-secondary" id="btn-load-sample-maria">加载 Maria 样本</button>
+          <button class="btn btn-secondary" id="btn-load-sample-maira">加载巴西 UX 样本</button>
+          <button class="btn btn-secondary" id="btn-load-sample-anne">加载菲律宾不匹配样本</button>
+        </div>
+
+        <div id="manual-hud-result" class="hud-preview-wrapper" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 自动化测试 -->
+    <div id="tab-auto" class="tab-pane">
+      <div class="card">
+        <div class="card-title" style="justify-content:space-between;">
+          <span>🧪 预设候选人全量自动测试矩阵</span>
+          <button class="btn btn-primary" id="btn-run-auto-suite">▶️ 运行全量回归测试</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>测试人选</th>
+              <th>预期序列</th>
+              <th>实测序列</th>
+              <th>公司匹配</th>
+              <th>岗位匹配</th>
+              <th>地点匹配</th>
+              <th>评级</th>
+              <th>时延</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="auto-test-tbody">
+            <tr><td colspan="9" style="text-align:center; color:var(--text-muted);">点击上方按钮运行测试</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: 接口设置 -->
+    <div id="tab-settings" class="tab-pane">
+      <div class="card">
+        <div class="card-title">🔑 自定义 LLM 模型接口 (仅用于规则生成)</div>
+        <div class="form-group">
+          <label>LLM API Endpoint (兼容 OpenAI / Claude / 本地代理)</label>
+          <input type="text" id="llm-endpoint" placeholder="https://api.openai.com/v1/chat/completions" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>LLM API Key</label>
+            <input type="password" id="llm-api-key" placeholder="sk-..." />
+          </div>
+          <div class="form-group">
+            <label>模型名称 (Model Name)</label>
+            <input type="text" id="llm-model-name" placeholder="gpt-4o / claude-3-5-sonnet" />
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="btn-test-llm">🔌 测试 LLM 连通性</button>
+          <button class="btn btn-primary" id="btn-save-llm-settings">保存 LLM 配置</button>
+        </div>
+        <div id="llm-test-result" style="margin-top:10px; font-size:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⚡️ TypeSafe Jev 接口配置 (实时初筛专用)</div>
+        <div class="form-group">
+          <label>TypeSafe Jev API Key</label>
+          <input type="password" id="jev-api-key" />
+        </div>
+        <div class="form-group">
+          <label>Jev API Endpoint</label>
+          <input type="text" id="jev-endpoint" value="https://api.typesafe.ai/v1/systemone" readonly />
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="btn-test-jev">🔌 测试 Jev 连通性</button>
+          <button class="btn btn-primary" id="btn-save-jev-settings">保存 Jev 配置</button>
+        </div>
+        <div id="jev-test-result" style="margin-top:10px; font-size:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
