@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2026-09-22",
+  "tracks": [
+    {
+      "id": "mexico_sales",
+      "name": "墨西哥销售 (BD / KA)",
+      "location": {
+        "required": "Mexico City (CDMX)",
+        "remote_allowed": false,
+        "policy": "必须在墨西哥城，必须办公室办公"
+      },
+      "company_criteria": "金融、银行、Fintech、消费信贷、支付、卡组织、CCaaS 或大型 BPO (如 BBVA, Mastercard, Visa, Clip, Kueski, Pentafon, Atento, Konfio)",
+      "role_criteria": "真实 B2B 大客直销猎手、KA 商务经理、销售总监。坚决排除呼叫中心接听客服、电销坐席或行政支持。",
+      "language_criteria": "墨西哥西语母语 (es-MX) + 熟练商务英语",
+      "age_policy": "看大学经历推算，28-42 岁黄金期，>50 岁拦截；无大学经历标记不限"
+    },
+    {
+      "id": "mexico_voice_designer",
+      "name": "墨西哥话术 (Conversation Designer / UX)",
+      "location": {
+        "required": "墨西哥全境",
+        "remote_allowed": true,
+        "policy": "无地点要求，支持居家办公"
+      },
+      "company_criteria": "对话式 AI、呼叫中心、软件互联网、体验设计或语言学机构 (如 AI Rudder, Teleperformance, UNAM, ITESM)",
+      "role_criteria": "UX Writer, 对话设计, 提示词调优(Prompt), 呼叫中心/催收剧本, 语料质检。排除纯翻译或客服文员。",
+      "language_criteria": "墨西哥西语母语 (es-MX) + 熟练工作英语",
+      "age_policy": "看大学经历推算，无大学经历标记不限"
+    },
+    {
+      "id": "brazil_presales",
+      "name": "巴西售前 (Solutions Engineer / SA)",
+      "location": {
+        "required": "巴西全境 (优先圣保罗)",
+        "remote_allowed": true,
+        "policy": "无地点要求，支持居家办公"
+      },
+      "company_criteria": "CCaaS、SaaS、企业软件、云通信、电信或银行科技 (如 Genesys, Twilio, Infobip, Vocalcom, Take Blip, Banco Inter, Nubank)",
+      "role_criteria": "售前顾问、解决方案架构师 (SA)、PoC 搭建、PBX/SIP 对接与客户技术演示。坚决排除纯售后工单运维。",
+      "language_criteria": "巴西葡语母语 (pt-BR) + 熟练专业英语",
+      "age_policy": "看大学经历推算，无大学经历标记不限"
+    },
+    {
+      "id": "brazil_voice_designer",
+      "name": "巴西话术 (UX / Conversational Design)",
+      "location": {
+        "required": "巴西全境",
+        "remote_allowed": true,
+        "policy": "无地点要求，支持居家办公"
+      },
+      "company_criteria": "金融科技、互联网大厂、对话智能体或设计咨询 (如 Nubank, Take Blip, PicPay, TOTVS, banco BV, AI Rudder)",
+      "role_criteria": "UX Writer, UX Designer, 对话设计师, 内容策划, App 用户旅程编排, 交互流程设计。排除纯客服转写。",
+      "language_criteria": "巴西葡语母语 (pt-BR) + 熟练工作英语",
+      "age_policy": "看大学经历推算，无大学经历标记不限"
+    }
+  ]
+}
